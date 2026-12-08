@@ -2886,7 +2886,7 @@ function rgUpdate(){
   R.vx+=(steer*maxV-R.vx)*Math.min(1,dt*9); R.px+=R.vx*dt-segP.curve*0.21*R.speedPct*R.speedPct*dt; R.px=Math.max(-1.08,Math.min(1.08,R.px));
   R.leanT=steer*0.82+R.vx*0.07+segP.curve*0.1*R.speedPct; R.lean+=(R.leanT-R.lean)*0.13; R.camX+=(R.px-R.camX)*0.12; R.roll+=((-segP.curve*0.011*R.speedPct-R.vx*0.0035)-R.roll)*0.1; R.bgx+=segP.curve*R.speed*0.05;
   // jump and duck
-  if(R.grounded&&R.jbuf>0&&go){ R.vh=1040+(R.jc||0)*200; R.jc=0; R.grounded=false; R.jbuf=0; SFX.jump(); rgBurst(R,R.hx,R.hy,8,['#ffffff','#cfe6ff'],4); }
+  if(R.grounded&&R.jbuf>0&&go){ R.vh=850+(R.jc||0)*200; R.jc=0; R.grounded=false; R.jbuf=0; SFX.jump(); rgBurst(R,R.hx,R.hy,8,['#ffffff','#cfe6ff'],4); }
   if(!R.grounded){ R.vh-=(2440+(down?3900:0))*dt; R.h+=R.vh*dt; if(R.h<=0){ R.h=0; R.vh=0; R.grounded=true; R.land=1; rgBurst(R,R.hx,R.hy,14,['#ffffff','#e6f0ff'],5); R.shk=Math.max(R.shk,5); SFX.hit&&0; } }
   R.duck=(down&&R.grounded&&go)?1:0; R.duckA+=((R.duck||(R.charge||0)*0.55)-R.duckA)*0.34; if(R.land>0) R.land=Math.max(0,R.land-0.08); if(R.inv>0) R.inv--; if(R.hurtT>0) R.hurtT--; if(R.flash>0) R.flash--; if(R.shk>0) R.shk*=0.88;
   // shooting
@@ -3225,6 +3225,14 @@ return {draw(c,o,part){ g=c; o.part=part; rider(o); }}; })();
 function rgZogParams(R,S){ const sp=Math.min(1,R.speedPct), Sg=S*168, ld=R.lean>=0?1:-1, fire=R.flash>0||R.fcool>2;
   return {x:0,y:0,S:Sg,FS:0.3,phi:0.03+R.lean*0.05,noCape:true,lean:Math.min(0.5,Math.abs(R.lean)*0.4),leanDir:ld,crouch:Math.min(1,0.22+R.duckA*0.7),tw:R.lean*0.4,edge:Math.min(0.6,Math.abs(R.lean)*0.5),edgeSide:-ld,spray:0,sprayDir:ld,
     armL:[-0.62,-0.2-R.lean*0.1],armR:fire?[0.34,-0.98]:[0.62,-0.2+R.lean*0.1],flap:0.5+sp*0.5,wind:-R.lean*0.3,look:0,headTilt:0,earOut:0.1,mohSwing:0.12*sp,speed:sp,t:R.t,sparks:2,sparkSeed:Math.floor(R.t/3)%7,air:R.grounded?0:R.h*S/Sg}; }
+function rgZogFire(R,cx,fy,zp){ const Sg=zp.S, t=R.t, c=zp.crouch, shy=fy-R.h*(Sg/168)*0-Sg*((1.76-0.48*c)+zp.air)+Sg*0.06;
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  let g=ctx.createRadialGradient(cx,shy+Sg*0.4,4,cx,shy+Sg*0.4,Sg*1.1); g.addColorStop(0,'rgba(255,120,30,.28)'); g.addColorStop(1,'rgba(255,60,10,0)'); ctx.fillStyle=g; ctx.fillRect(cx-Sg*1.2,shy-Sg*0.8,Sg*2.4,Sg*2.4);
+  const n=11; for(let i=0;i<n;i++){ const u=i/(n-1), x=cx+(u-0.5)*Sg*0.95, ln=Sg*(0.62+0.22*Math.sin(t*0.35+i*2.1)+0.1*Math.sin(t*0.9+i)), wv=Math.sin(t*0.3+i*1.7)*Sg*0.05, w=Sg*0.075;
+    const gr=ctx.createLinearGradient(0,shy,0,shy+ln); gr.addColorStop(0,'rgba(255,214,90,.9)'); gr.addColorStop(0.5,'rgba(255,120,30,.6)'); gr.addColorStop(1,'rgba(255,60,10,0)'); ctx.fillStyle=gr;
+    ctx.beginPath(); ctx.moveTo(x-w,shy); ctx.quadraticCurveTo(x-w*0.6+wv,shy+ln*0.55,x+wv*1.6,shy+ln); ctx.quadraticCurveTo(x+w*0.6+wv,shy+ln*0.55,x+w,shy); ctx.closePath(); ctx.fill(); }
+  for(let i=0;i<10;i++){ const ph=((t*0.9+i*13)%50)/50, ex=cx+(Math.sin(i*5.1+t*0.05)*0.55)*Sg, ey=shy+Sg*0.2-ph*Sg*0.95; ctx.fillStyle='rgba(255,'+(150+i*8)+',60,'+(0.8*(1-ph))+')'; ctx.fillRect(ex,ey,2.6,2.6); }
+  ctx.restore(); }
 /* gritty pass for the hero: darken, grain, lava wash and an orange rim from the eclipse */
 const RGG={oc:null,rc:null,gc:null};
 function rgHeroGrit(R,cx,fy,S){
@@ -3243,6 +3251,7 @@ function rgHeroGrit(R,cx,fy,S){
     const d=3*RES; r.setTransform(1,0,0,1,0,0); r.globalCompositeOperation='source-over'; r.clearRect(0,0,pw,ph); r.drawImage(oc,0,0); r.globalCompositeOperation='destination-out'; r.drawImage(oc,-d,d*0.5); r.globalCompositeOperation='source-in'; r.fillStyle='#ffa347'; r.fillRect(0,0,pw,ph); r.globalCompositeOperation='source-over';
     ctx.save(); ctx.setTransform(RES,0,0,RES,0,0); ctx.filter='saturate(.62) contrast(1.14) brightness(.9)'; ctx.drawImage(oc,0,0,pw,ph,bx,by,bw,bh); ctx.filter='none';
     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.85; ctx.drawImage(rc,0,0,pw,ph,bx,by,bw,bh); ctx.restore();
+    if(zp) rgZogFire(R,cx,fy,zp);
     if(zp&&zp._m){ zp._m=new DOMMatrix().translate(bx*RES,by*RES).multiply(zp._m); ctx.save(); ZGR.draw(ctx,zp,'over'); ctx.restore(); }
   }catch(e){ ctx=cv.getContext('2d'); rgHero(R,cx,fy,S); }
 }
