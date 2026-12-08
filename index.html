@@ -3085,7 +3085,7 @@ function rgHud(R){ ctx.save(); ctx.textAlign='left';
 
 /* ---- the world ---- */
 function rgWorld(R){ const depth=0.839, base=Math.floor(R.z/RG_SEG), pct=(R.z-base*RG_SEG)/RG_SEG, bs=R.segs[base]; if(!bs) return;
-  const camXw=(R.camX+0.46)*RG_RW, camYw=rgRoadY(R,R.z)+RG_CAMH, P=[], VIS=Math.min(RG_VIS,R.N-base-1);
+  const camXw=(R.camX+0.2)*RG_RW, camYw=rgRoadY(R,R.z)+RG_CAMH, P=[], VIS=Math.min(RG_VIS,R.N-base-1);
   ctx.fillStyle=rgMix(RG_COL.side[0],0.85); ctx.fillRect(-100,RG_HOR-2,W+200,H);
   let x=0, dx=-(bs.curve*pct), maxy=H+500;
   for(let n=0;n<VIS;n++){ const sg=R.segs[base+n], z1=sg.z1-R.z, z2=sg.z2-R.z; const sc1=depth/Math.max(0.01,z1), sc2=depth/Math.max(0.01,z2);
@@ -3223,7 +3223,7 @@ function rider(o){
 
 return {draw(c,o,part){ g=c; o.part=part; rider(o); }}; })();
 function rgZogParams(R,S){ const sp=Math.min(1,R.speedPct), Sg=S*112, ld=R.lean>=0?1:-1, fire=R.flash>0||R.fcool>2;
-  return {x:0,y:0,S:Sg,FS:0.3,phi:-0.3+R.lean*0.1,noCape:true,lean:Math.min(0.5,Math.abs(R.lean)*0.4),leanDir:ld,crouch:Math.min(1,0.22+R.duckA*0.7),tw:R.lean*0.4,edge:Math.min(0.6,Math.abs(R.lean)*0.5),edgeSide:-ld,spray:0,sprayDir:ld,
+  return {x:0,y:0,S:Sg,FS:0.3,phi:0.1+R.lean*0.1,noCape:true,lean:Math.min(0.5,Math.abs(R.lean)*0.4),leanDir:ld,crouch:Math.min(1,0.22+R.duckA*0.7),tw:R.lean*0.4,edge:Math.min(0.6,Math.abs(R.lean)*0.5),edgeSide:-ld,spray:0,sprayDir:ld,
     armL:[-0.62,-0.2-R.lean*0.1],armR:fire?[0.34,-0.98]:[0.62,-0.2+R.lean*0.1],flap:0.5+sp*0.5,wind:-R.lean*0.3,look:0,headTilt:0,earOut:0.1,mohSwing:0.12*sp,speed:sp,t:R.t,sparks:2,sparkSeed:Math.floor(R.t/3)%7,air:R.grounded?0:R.h*S/Sg}; }
 function rgZogFire(R,cx,fy,zp){ const Sg=zp.S, t=R.t, c=zp.crouch, shy=fy-R.h*(Sg/168)*0-Sg*((1.76-0.48*c)+zp.air)+Sg*0.06;
   ctx.save(); ctx.globalCompositeOperation='lighter';
