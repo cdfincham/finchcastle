@@ -1,0 +1,716 @@
+[
+ {
+  "file": "swing_001.wav",
+  "src_start_s": 0.404,
+  "src_end_s": 0.514,
+  "dur_s": 0.11
+ },
+ {
+  "file": "swing_002.wav",
+  "src_start_s": 0.579,
+  "src_end_s": 0.728,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_003.wav",
+  "src_start_s": 0.883,
+  "src_end_s": 1.038,
+  "dur_s": 0.155
+ },
+ {
+  "file": "swing_004.wav",
+  "src_start_s": 1.172,
+  "src_end_s": 1.282,
+  "dur_s": 0.11
+ },
+ {
+  "file": "swing_005.wav",
+  "src_start_s": 1.636,
+  "src_end_s": 1.751,
+  "dur_s": 0.115
+ },
+ {
+  "file": "swing_006.wav",
+  "src_start_s": 2.02,
+  "src_end_s": 2.14,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_007.wav",
+  "src_start_s": 2.38,
+  "src_end_s": 2.489,
+  "dur_s": 0.11
+ },
+ {
+  "file": "swing_008.wav",
+  "src_start_s": 2.943,
+  "src_end_s": 3.048,
+  "dur_s": 0.105
+ },
+ {
+  "file": "swing_009.wav",
+  "src_start_s": 3.372,
+  "src_end_s": 3.527,
+  "dur_s": 0.155
+ },
+ {
+  "file": "swing_010.wav",
+  "src_start_s": 3.746,
+  "src_end_s": 3.891,
+  "dur_s": 0.145
+ },
+ {
+  "file": "swing_011.wav",
+  "src_start_s": 4.18,
+  "src_end_s": 4.32,
+  "dur_s": 0.14
+ },
+ {
+  "file": "swing_012.wav",
+  "src_start_s": 4.704,
+  "src_end_s": 4.854,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_013.wav",
+  "src_start_s": 5.278,
+  "src_end_s": 5.433,
+  "dur_s": 0.155
+ },
+ {
+  "file": "swing_014.wav",
+  "src_start_s": 5.807,
+  "src_end_s": 5.972,
+  "dur_s": 0.165
+ },
+ {
+  "file": "swing_015.wav",
+  "src_start_s": 6.57,
+  "src_end_s": 6.7,
+  "dur_s": 0.13
+ },
+ {
+  "file": "swing_016.wav",
+  "src_start_s": 6.78,
+  "src_end_s": 6.934,
+  "dur_s": 0.155
+ },
+ {
+  "file": "swing_017.wav",
+  "src_start_s": 7.239,
+  "src_end_s": 7.378,
+  "dur_s": 0.14
+ },
+ {
+  "file": "swing_018.wav",
+  "src_start_s": 7.673,
+  "src_end_s": 7.827,
+  "dur_s": 0.155
+ },
+ {
+  "file": "swing_019.wav",
+  "src_start_s": 8.176,
+  "src_end_s": 8.311,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_020.wav",
+  "src_start_s": 8.59,
+  "src_end_s": 8.74,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_021.wav",
+  "src_start_s": 8.98,
+  "src_end_s": 9.114,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_022.wav",
+  "src_start_s": 9.439,
+  "src_end_s": 9.568,
+  "dur_s": 0.13
+ },
+ {
+  "file": "swing_023.wav",
+  "src_start_s": 9.863,
+  "src_end_s": 10.007,
+  "dur_s": 0.145
+ },
+ {
+  "file": "swing_024.wav",
+  "src_start_s": 10.341,
+  "src_end_s": 10.486,
+  "dur_s": 0.145
+ },
+ {
+  "file": "swing_025.wav",
+  "src_start_s": 11.005,
+  "src_end_s": 11.175,
+  "dur_s": 0.17
+ },
+ {
+  "file": "swing_026.wav",
+  "src_start_s": 11.279,
+  "src_end_s": 11.429,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_027.wav",
+  "src_start_s": 11.808,
+  "src_end_s": 11.948,
+  "dur_s": 0.14
+ },
+ {
+  "file": "swing_028.wav",
+  "src_start_s": 12.347,
+  "src_end_s": 12.487,
+  "dur_s": 0.14
+ },
+ {
+  "file": "swing_029.wav",
+  "src_start_s": 12.975,
+  "src_end_s": 13.115,
+  "dur_s": 0.14
+ },
+ {
+  "file": "swing_030.wav",
+  "src_start_s": 13.988,
+  "src_end_s": 14.168,
+  "dur_s": 0.18
+ },
+ {
+  "file": "swing_031.wav",
+  "src_start_s": 14.233,
+  "src_end_s": 14.407,
+  "dur_s": 0.175
+ },
+ {
+  "file": "swing_032.wav",
+  "src_start_s": 14.462,
+  "src_end_s": 14.791,
+  "dur_s": 0.329
+ },
+ {
+  "file": "swing_033.wav",
+  "src_start_s": 14.806,
+  "src_end_s": 15.126,
+  "dur_s": 0.319
+ },
+ {
+  "file": "swing_034.wav",
+  "src_start_s": 15.265,
+  "src_end_s": 15.445,
+  "dur_s": 0.18
+ },
+ {
+  "file": "swing_035.wav",
+  "src_start_s": 15.5,
+  "src_end_s": 15.774,
+  "dur_s": 0.274
+ },
+ {
+  "file": "swing_036.wav",
+  "src_start_s": 15.834,
+  "src_end_s": 15.984,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_037.wav",
+  "src_start_s": 16.113,
+  "src_end_s": 16.338,
+  "dur_s": 0.225
+ },
+ {
+  "file": "swing_038.wav",
+  "src_start_s": 16.677,
+  "src_end_s": 16.986,
+  "dur_s": 0.309
+ },
+ {
+  "file": "swing_039.wav",
+  "src_start_s": 17.251,
+  "src_end_s": 17.44,
+  "dur_s": 0.19
+ },
+ {
+  "file": "swing_040.wav",
+  "src_start_s": 17.625,
+  "src_end_s": 17.929,
+  "dur_s": 0.304
+ },
+ {
+  "file": "swing_041.wav",
+  "src_start_s": 18.214,
+  "src_end_s": 18.463,
+  "dur_s": 0.249
+ },
+ {
+  "file": "swing_042.wav",
+  "src_start_s": 18.463,
+  "src_end_s": 18.852,
+  "dur_s": 0.389
+ },
+ {
+  "file": "swing_043.wav",
+  "src_start_s": 18.957,
+  "src_end_s": 19.151,
+  "dur_s": 0.195
+ },
+ {
+  "file": "swing_044.wav",
+  "src_start_s": 19.151,
+  "src_end_s": 19.501,
+  "dur_s": 0.349
+ },
+ {
+  "file": "swing_045.wav",
+  "src_start_s": 19.65,
+  "src_end_s": 19.885,
+  "dur_s": 0.235
+ },
+ {
+  "file": "swing_046.wav",
+  "src_start_s": 20.039,
+  "src_end_s": 20.284,
+  "dur_s": 0.244
+ },
+ {
+  "file": "swing_047.wav",
+  "src_start_s": 20.299,
+  "src_end_s": 20.613,
+  "dur_s": 0.314
+ },
+ {
+  "file": "swing_048.wav",
+  "src_start_s": 20.788,
+  "src_end_s": 20.913,
+  "dur_s": 0.125
+ },
+ {
+  "file": "swing_049.wav",
+  "src_start_s": 21.152,
+  "src_end_s": 21.272,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_050.wav",
+  "src_start_s": 21.451,
+  "src_end_s": 21.591,
+  "dur_s": 0.14
+ },
+ {
+  "file": "swing_051.wav",
+  "src_start_s": 21.9,
+  "src_end_s": 22.02,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_052.wav",
+  "src_start_s": 22.314,
+  "src_end_s": 22.439,
+  "dur_s": 0.125
+ },
+ {
+  "file": "swing_053.wav",
+  "src_start_s": 22.753,
+  "src_end_s": 22.883,
+  "dur_s": 0.13
+ },
+ {
+  "file": "swing_054.wav",
+  "src_start_s": 23.232,
+  "src_end_s": 23.367,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_055.wav",
+  "src_start_s": 23.467,
+  "src_end_s": 23.811,
+  "dur_s": 0.344
+ },
+ {
+  "file": "swing_056.wav",
+  "src_start_s": 23.841,
+  "src_end_s": 23.961,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_057.wav",
+  "src_start_s": 24.23,
+  "src_end_s": 24.355,
+  "dur_s": 0.125
+ },
+ {
+  "file": "swing_058.wav",
+  "src_start_s": 24.634,
+  "src_end_s": 24.754,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_059.wav",
+  "src_start_s": 25.058,
+  "src_end_s": 25.193,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_060.wav",
+  "src_start_s": 25.617,
+  "src_end_s": 25.752,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_061.wav",
+  "src_start_s": 26.121,
+  "src_end_s": 26.233,
+  "dur_s": 0.112
+ },
+ {
+  "file": "swing_062.wav",
+  "src_start_s": 26.25,
+  "src_end_s": 26.739,
+  "dur_s": 0.489
+ },
+ {
+  "file": "swing_063.wav",
+  "src_start_s": 26.974,
+  "src_end_s": 27.094,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_064.wav",
+  "src_start_s": 27.293,
+  "src_end_s": 27.428,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_065.wav",
+  "src_start_s": 27.642,
+  "src_end_s": 27.772,
+  "dur_s": 0.13
+ },
+ {
+  "file": "swing_066.wav",
+  "src_start_s": 27.922,
+  "src_end_s": 28.206,
+  "dur_s": 0.284
+ },
+ {
+  "file": "swing_067.wav",
+  "src_start_s": 28.336,
+  "src_end_s": 28.47,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_068.wav",
+  "src_start_s": 28.67,
+  "src_end_s": 28.78,
+  "dur_s": 0.11
+ },
+ {
+  "file": "swing_069.wav",
+  "src_start_s": 29.039,
+  "src_end_s": 29.159,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_070.wav",
+  "src_start_s": 29.398,
+  "src_end_s": 29.513,
+  "dur_s": 0.115
+ },
+ {
+  "file": "swing_071.wav",
+  "src_start_s": 29.802,
+  "src_end_s": 29.922,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_072.wav",
+  "src_start_s": 30.201,
+  "src_end_s": 30.336,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_073.wav",
+  "src_start_s": 30.62,
+  "src_end_s": 30.735,
+  "dur_s": 0.115
+ },
+ {
+  "file": "swing_074.wav",
+  "src_start_s": 30.995,
+  "src_end_s": 31.129,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_075.wav",
+  "src_start_s": 31.389,
+  "src_end_s": 31.503,
+  "dur_s": 0.115
+ },
+ {
+  "file": "swing_076.wav",
+  "src_start_s": 31.793,
+  "src_end_s": 31.913,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_077.wav",
+  "src_start_s": 32.182,
+  "src_end_s": 32.297,
+  "dur_s": 0.115
+ },
+ {
+  "file": "swing_078.wav",
+  "src_start_s": 32.576,
+  "src_end_s": 32.711,
+  "dur_s": 0.135
+ },
+ {
+  "file": "swing_079.wav",
+  "src_start_s": 33.03,
+  "src_end_s": 33.14,
+  "dur_s": 0.11
+ },
+ {
+  "file": "swing_080.wav",
+  "src_start_s": 33.404,
+  "src_end_s": 33.534,
+  "dur_s": 0.13
+ },
+ {
+  "file": "swing_081.wav",
+  "src_start_s": 33.863,
+  "src_end_s": 33.988,
+  "dur_s": 0.125
+ },
+ {
+  "file": "swing_082.wav",
+  "src_start_s": 34.297,
+  "src_end_s": 34.417,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_083.wav",
+  "src_start_s": 34.502,
+  "src_end_s": 34.861,
+  "dur_s": 0.359
+ },
+ {
+  "file": "swing_084.wav",
+  "src_start_s": 35.095,
+  "src_end_s": 35.215,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_085.wav",
+  "src_start_s": 35.569,
+  "src_end_s": 35.684,
+  "dur_s": 0.115
+ },
+ {
+  "file": "swing_086.wav",
+  "src_start_s": 35.973,
+  "src_end_s": 36.083,
+  "dur_s": 0.11
+ },
+ {
+  "file": "swing_087.wav",
+  "src_start_s": 38.637,
+  "src_end_s": 38.807,
+  "dur_s": 0.17
+ },
+ {
+  "file": "swing_088.wav",
+  "src_start_s": 38.807,
+  "src_end_s": 39.114,
+  "dur_s": 0.307
+ },
+ {
+  "file": "swing_089.wav",
+  "src_start_s": 39.114,
+  "src_end_s": 39.291,
+  "dur_s": 0.177
+ },
+ {
+  "file": "swing_090.wav",
+  "src_start_s": 39.291,
+  "src_end_s": 39.63,
+  "dur_s": 0.339
+ },
+ {
+  "file": "swing_091.wav",
+  "src_start_s": 39.645,
+  "src_end_s": 40.027,
+  "dur_s": 0.382
+ },
+ {
+  "file": "swing_092.wav",
+  "src_start_s": 40.039,
+  "src_end_s": 40.186,
+  "dur_s": 0.147
+ },
+ {
+  "file": "swing_093.wav",
+  "src_start_s": 40.189,
+  "src_end_s": 40.408,
+  "dur_s": 0.22
+ },
+ {
+  "file": "swing_094.wav",
+  "src_start_s": 40.408,
+  "src_end_s": 40.558,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_095.wav",
+  "src_start_s": 40.558,
+  "src_end_s": 40.777,
+  "dur_s": 0.22
+ },
+ {
+  "file": "swing_096.wav",
+  "src_start_s": 40.937,
+  "src_end_s": 41.102,
+  "dur_s": 0.165
+ },
+ {
+  "file": "swing_097.wav",
+  "src_start_s": 41.166,
+  "src_end_s": 41.271,
+  "dur_s": 0.105
+ },
+ {
+  "file": "swing_098.wav",
+  "src_start_s": 41.501,
+  "src_end_s": 41.65,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_099.wav",
+  "src_start_s": 41.84,
+  "src_end_s": 41.995,
+  "dur_s": 0.155
+ },
+ {
+  "file": "swing_100.wav",
+  "src_start_s": 42.329,
+  "src_end_s": 42.479,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_101.wav",
+  "src_start_s": 42.653,
+  "src_end_s": 42.803,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_102.wav",
+  "src_start_s": 42.833,
+  "src_end_s": 42.962,
+  "dur_s": 0.13
+ },
+ {
+  "file": "swing_103.wav",
+  "src_start_s": 45.756,
+  "src_end_s": 45.916,
+  "dur_s": 0.16
+ },
+ {
+  "file": "swing_104.wav",
+  "src_start_s": 46.085,
+  "src_end_s": 46.245,
+  "dur_s": 0.16
+ },
+ {
+  "file": "swing_105.wav",
+  "src_start_s": 46.584,
+  "src_end_s": 46.734,
+  "dur_s": 0.15
+ },
+ {
+  "file": "swing_106.wav",
+  "src_start_s": 47.073,
+  "src_end_s": 47.228,
+  "dur_s": 0.155
+ },
+ {
+  "file": "swing_107.wav",
+  "src_start_s": 47.402,
+  "src_end_s": 47.557,
+  "dur_s": 0.155
+ },
+ {
+  "file": "swing_108.wav",
+  "src_start_s": 47.901,
+  "src_end_s": 48.061,
+  "dur_s": 0.16
+ },
+ {
+  "file": "swing_109.wav",
+  "src_start_s": 48.086,
+  "src_end_s": 48.206,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_110.wav",
+  "src_start_s": 50.655,
+  "src_end_s": 50.775,
+  "dur_s": 0.12
+ },
+ {
+  "file": "swing_111.wav",
+  "src_start_s": 50.854,
+  "src_end_s": 51.017,
+  "dur_s": 0.162
+ },
+ {
+  "file": "swing_112.wav",
+  "src_start_s": 51.034,
+  "src_end_s": 51.206,
+  "dur_s": 0.172
+ },
+ {
+  "file": "swing_113.wav",
+  "src_start_s": 51.224,
+  "src_end_s": 51.363,
+  "dur_s": 0.14
+ },
+ {
+  "file": "swing_114.wav",
+  "src_start_s": 51.568,
+  "src_end_s": 51.728,
+  "dur_s": 0.16
+ },
+ {
+  "file": "swing_115.wav",
+  "src_start_s": 52.072,
+  "src_end_s": 52.246,
+  "dur_s": 0.175
+ },
+ {
+  "file": "swing_116.wav",
+  "src_start_s": 52.426,
+  "src_end_s": 52.606,
+  "dur_s": 0.18
+ },
+ {
+  "file": "swing_117.wav",
+  "src_start_s": 52.77,
+  "src_end_s": 52.945,
+  "dur_s": 0.175
+ },
+ {
+  "file": "swing_118.wav",
+  "src_start_s": 53.119,
+  "src_end_s": 53.294,
+  "dur_s": 0.175
+ },
+ {
+  "file": "swing_119.wav",
+  "src_start_s": 53.463,
+  "src_end_s": 53.588,
+  "dur_s": 0.125
+ }
+]

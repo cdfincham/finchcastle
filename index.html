@@ -3224,5 +3224,133 @@ requestAnimationFrame(loop);
   try{ const c=document.createElement('canvas'); c.width=c.height=180; const x=c.getContext('2d'); x.fillStyle='#0b0a10'; x.fillRect(0,0,180,180); x.strokeStyle='#e3b341'; x.lineWidth=14; x.beginPath(); x.arc(90,90,52,0,7); x.stroke(); x.fillStyle='#e3b341'; x.beginPath(); x.arc(90,38,14,0,7); x.fill(); const l=document.createElement('link'); l.rel='apple-touch-icon'; l.href=c.toDataURL('image/png'); document.head.appendChild(l); }catch(e){}
 })();
 </script>
+<script>
+/* ================================================================
+   SAMPLE AUDIO LAYER
+   Recorded sounds sit on top of the synthesized audio above. Every sample has a
+   synth fallback, so the game still plays if a file is missing or the page is opened
+   straight from disk (browsers refuse to fetch files from file://).
+
+   - Music loops are keyed by biome. They play only when Christmas mode is off and the
+     current game mode is not listed in skipModes.
+   - SFX.swing draws a random recorded sword swish from the swings pool (119 files).
+   - SFX.jump plays the bridge-impact sample.
+   - The horror sting replaces the screech on big boss moments (Gaunt calls the wraiths,
+     the Leviathan wakes).
+   To move a track to another level, change the biome key in CFG.music / CFG.ambient.
+   ================================================================ */
+(function(){
+  const BASE='audio/';
+  const CFG={
+    music:{
+      lair:   {f:'music/lair_vaskarr_halo-wine.mp3',            v:0.95},  /* Vaskarr's Old Lair */
+      hollow: {f:'music/hollow_deadwood_pale-white-faces.mp3',  v:0.95},  /* Deadwood Hollow, and The Red Mist chapter level */
+      marsh:  {f:'music/marsh_stickle_alien-jungle-arp.mp3',    v:0.95}   /* Stickle Marsh, the jungle-like level */
+    },
+    ambient:{
+      heights:{f:'music/heights_wind-bed.mp3', v:0.9}                    /* wind bed under Lantern Heights, layered over the synth music */
+    },
+    skipModes:['birthday'],      /* game modes that keep the synth soundtrack */
+    swingCount:119, swingVol:0.5, jumpVol:0.45, stingVol:0.6
+  };
+  const buf={}, loading={}; let swings=[], lastSwing=-1, started=false, failed=0;
+  const layers={music:null, ambient:null};   /* {key,src,gain} */
+
+  function fetchBuf(path){
+    return fetch(BASE+path).then(r=>{ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(a=>new Promise((res,rej)=>{ const p=AC.decodeAudioData(a,res,rej); if(p&&p.catch) p.catch(rej); }));
+  }
+  function ensure(key,path){
+    if(buf[key]||loading[key]||failed>6) return Promise.resolve();
+    loading[key]=true;
+    return fetchBuf(path).then(b=>{ buf[key]=b; }).catch(()=>{ failed++; }).then(()=>{ loading[key]=false; });
+  }
+  function loadAll(){
+    const sfx=[ensure('jump','sfx/jump_bridge-impact.wav'), ensure('sting','sfx/boss-sting_horror.mp3')];
+    const names=[]; for(let i=1;i<=CFG.swingCount;i++) names.push('sfx/swings/swing_'+String(i).padStart(3,'0')+'.wav');
+    let chain=Promise.all(sfx);
+    for(let i=0;i<names.length;i+=12){ const part=names.slice(i,i+12);
+      chain=chain.then(()=>Promise.all(part.map(n=>fetchBuf(n).then(b=>{ swings.push(b); }).catch(()=>{ failed++; })))); }
+    /* music after the effects, one file at a time */
+    const all=Object.entries(CFG.music).concat(Object.entries(CFG.ambient));
+    all.forEach(([k,c])=>{ chain=chain.then(()=>ensure(c.f,c.f)); });
+  }
+  function biomeKey(){ const L=LEVELS[level]; return L?L.biome:null; }
+  function wanted(){
+    const none={music:null,ambient:null};
+    if(!AC||!musicOn||state!=='play'||!LEVELS[level]) return none;
+    if(typeof XM!=='undefined'&&XM) return none;
+    if(CFG.skipModes.indexOf(gameMode)>=0) return none;
+    const b=biomeKey();
+    return {music:CFG.music[b]||null, ambient:CFG.ambient[b]||null};
+  }
+  function stopLayer(name,fade){
+    const l=layers[name]; if(!l) return; layers[name]=null; const t=AC.currentTime;
+    try{ l.gain.gain.cancelScheduledValues(t); l.gain.gain.setValueAtTime(l.gain.gain.value,t); l.gain.gain.linearRampToValueAtTime(0,t+fade); l.src.stop(t+fade+0.05); }catch(e){}
+  }
+  function startLayer(name,cfg){
+    const b=buf[cfg.f]; if(!b) return;
+    const src=AC.createBufferSource(); src.buffer=b; src.loop=true;
+    const g=AC.createGain(); g.gain.setValueAtTime(0,AC.currentTime); g.gain.linearRampToValueAtTime(cfg.v,AC.currentTime+0.9);
+    src.connect(g); g.connect(musicBus); src.start(); layers[name]={key:cfg.f,src:src,gain:g};
+  }
+  function playBuf(b,vol,rate){
+    const s=AC.createBufferSource(); s.buffer=b; if(rate) s.playbackRate.value=rate;
+    const g=AC.createGain(); g.gain.value=vol; s.connect(g); g.connect(master); s.start(); return {s:s,g:g};
+  }
+
+  /* ---- music: wrap the outermost musicTick ---- */
+  const baseTick=musicTick;
+  musicTick=function(){
+    if(AC&&!started){ started=true; loadAll(); }
+    const w=wanted();
+    ['music','ambient'].forEach(n=>{
+      const cfg=w[n], l=layers[n];
+      if(l&&(!cfg||l.key!==cfg.f)) stopLayer(n,0.5);
+      if(cfg&&!layers[n]){ if(buf[cfg.f]) startLayer(n,cfg); else ensure(cfg.f,cfg.f); }
+    });
+    /* while a recorded track is playing, the synth music stays quiet; ambient layers sit on top of it */
+    if(w.music&&layers.music&&layers.music.key===w.music.f){
+      const now=AC.currentTime;
+      musicBus.gain.setTargetAtTime(paused?0.0001:(modalOpen?0.4:1.3),now,0.08);
+      return;
+    }
+    if(layers.ambient) musicBus.gain.setTargetAtTime(paused?0.0001:(modalOpen?0.4:1.3),AC.currentTime,0.08);
+    baseTick();
+  };
+
+  /* ---- sword swings: a random recorded swish each time ---- */
+  const synthSwing=SFX.swing;
+  SFX.swing=function(){
+    if(!AC) return;
+    if(!swings.length) return synthSwing();
+    if(!musicOn) return;
+    let i; do{ i=Math.floor(Math.random()*swings.length); }while(swings.length>1&&i===lastSwing);
+    lastSwing=i; playBuf(swings[i],CFG.swingVol);
+  };
+
+  /* ---- jump ---- */
+  const synthJump=SFX.jump; let jumpNode=null;
+  SFX.jump=function(){
+    if(!AC) return;
+    if(!buf['jump']) return synthJump();
+    if(!musicOn) return;
+    if(jumpNode){ try{ const t=AC.currentTime; jumpNode.g.gain.setValueAtTime(jumpNode.g.gain.value,t); jumpNode.g.gain.linearRampToValueAtTime(0,t+0.04); jumpNode.s.stop(t+0.06); }catch(e){} }
+    jumpNode=playBuf(buf['jump'],CFG.jumpVol);
+  };
+
+  /* ---- horror sting on big boss moments ---- */
+  let stingNext=false;
+  const baseShow=showMessage;
+  showMessage=function(s){ if(typeof s==='string'&&/^(Something vast stirs|The Gaunt calls the Doubt)/.test(s)){ stingNext=true; setTimeout(()=>{ stingNext=false; },50); } return baseShow.apply(this,arguments); };
+  const synthScreech=SFX.screech;
+  SFX.screech=function(){
+    if(stingNext){ stingNext=false; if(AC&&buf['sting']){ if(musicOn) playBuf(buf['sting'],CFG.stingVol); return; } }
+    return synthScreech();
+  };
+
+  window.FCAudio={ buf:buf, layers:layers, swings:()=>swings.length, cfg:CFG, state:()=>({loaded:Object.keys(buf),swings:swings.length,failed:failed,music:layers.music&&layers.music.key,ambient:layers.ambient&&layers.ambient.key}) };
+})();
+</script>
 </body>
 </html>
