@@ -3085,7 +3085,7 @@ function rgHud(R){ ctx.save(); ctx.textAlign='left';
 
 /* ---- the world ---- */
 function rgWorld(R){ const depth=0.839, base=Math.floor(R.z/RG_SEG), pct=(R.z-base*RG_SEG)/RG_SEG, bs=R.segs[base]; if(!bs) return;
-  const camXw=R.camX*RG_RW, camYw=rgRoadY(R,R.z)+RG_CAMH, P=[], VIS=Math.min(RG_VIS,R.N-base-1);
+  const camXw=(R.camX+0.46)*RG_RW, camYw=rgRoadY(R,R.z)+RG_CAMH, P=[], VIS=Math.min(RG_VIS,R.N-base-1);
   ctx.fillStyle=rgMix(RG_COL.side[0],0.85); ctx.fillRect(-100,RG_HOR-2,W+200,H);
   let x=0, dx=-(bs.curve*pct), maxy=H+500;
   for(let n=0;n<VIS;n++){ const sg=R.segs[base+n], z1=sg.z1-R.z, z2=sg.z2-R.z; const sc1=depth/Math.max(0.01,z1), sc2=depth/Math.max(0.01,z2);
@@ -3121,7 +3121,7 @@ function rgWorld(R){ const depth=0.839, base=Math.floor(R.z/RG_SEG), pct=(R.z-ba
   const fn=Math.floor(R.zEnd/RG_SEG)-base; if(fn>=1&&fn<VIS&&P[fn]){ const p=at(fn,R.zEnd,0); rgSpr('arch',p.sx,p.sy,p.k*0.78,1,P[fn].clip); } }
 
 /* Zog, seen from behind: the concept-art rider, drawn in pieces so the game can add grit and rim light */
-const ZGR=(function(){ let g=null; const H=540, INK='#0c0a12'; let seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; } function rs(n){ seed=n; }
+const ZGR=(function(){ let g=null; const H=540, INK='#0c0a12', SKIN='#3c3846'; let seed=7; function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; } function rs(n){ seed=n; }
 function bolt(x0,y0,len,ang,n){ g.beginPath(); g.moveTo(x0,y0); let x=x0,y=y0; for(let i=0;i<n;i++){ const a=ang+(rnd()-0.5)*1.5; x+=Math.cos(a)*len/n; y+=Math.sin(a)*len/n; g.lineTo(x,y); } g.stroke(); }
 function limb(pts,wid,fill){ g.lineCap='round'; g.lineJoin='round'; g.strokeStyle=INK; g.lineWidth=wid+8; g.beginPath(); g.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) g.lineTo(pts[i][0],pts[i][1]); g.stroke(); g.strokeStyle=fill; g.lineWidth=wid; g.stroke(); }
 function rider(o){
@@ -3200,15 +3200,15 @@ function rider(o){
   limb([shR,[(shR[0]+hB[0])/2+S*0.06,(shR[1]+hB[1])/2+S*0.08],hB],S*0.17,'#3a3a4c'); glove(hB);
   // head, looking over the shoulder toward the turn
   const hx=tw+(o.look||0)*S*0.12, hy=-torsoH-S*0.20; g.save(); g.translate(hx,hy); g.rotate((o.headTilt||0));
-  // long pointed ears, swept out and back
-  for(const sd of [-1,1]){ g.fillStyle='#b9bdc9'; g.strokeStyle=INK; g.lineWidth=4; g.beginPath(); g.moveTo(sd*S*0.17,-S*0.05); g.quadraticCurveTo(sd*S*0.30,S*0.02,sd*S*(0.44+(o.earOut||0)),S*0.12+wv*0.4); g.quadraticCurveTo(sd*S*0.30,S*0.12,sd*S*0.17,S*0.11); g.closePath(); g.fill(); g.stroke(); g.strokeStyle='rgba(60,60,80,.5)'; g.lineWidth=2; g.beginPath(); g.moveTo(sd*S*0.2,S*0.01); g.lineTo(sd*S*0.44,S*0.035); g.stroke(); }
+  // long pointed ears, swept out and up at about 35 degrees
+  for(const sd of [-1,1]){ g.fillStyle=SKIN; g.strokeStyle=INK; g.lineWidth=4; g.beginPath(); g.moveTo(sd*S*0.17,-S*0.01); g.quadraticCurveTo(sd*S*0.31,-S*0.10,sd*S*(0.45+(o.earOut||0)),-S*0.25+wv*0.4); g.quadraticCurveTo(sd*S*0.31,-S*0.01,sd*S*0.17,S*0.10); g.closePath(); g.fill(); g.stroke(); g.strokeStyle='rgba(10,8,16,.55)'; g.lineWidth=2; g.beginPath(); g.moveTo(sd*S*0.2,S*0.0); g.lineTo(sd*S*0.42,-S*0.19); g.stroke(); }
   // skull, dark hair and a pale neck
-  g.fillStyle='#b9bdc9'; g.strokeStyle=INK; g.lineWidth=5; g.beginPath(); g.ellipse(0,S*0.22,S*0.11,S*0.10,0,0,7); g.fill(); g.stroke();
-  g.fillStyle='#34343f'; g.beginPath(); g.ellipse(0,0,S*0.20,S*0.23,0,0,7); g.fill(); g.stroke();
+  g.fillStyle=SKIN; g.strokeStyle=INK; g.lineWidth=5; g.beginPath(); g.ellipse(0,S*0.22,S*0.11,S*0.10,0,0,7); g.fill(); g.stroke();
+  g.fillStyle='#e8eaf4'; g.beginPath(); g.ellipse(0,0,S*0.20,S*0.23,0,0,7); g.fill(); g.stroke();
   // silver mohawk: a ridge of sharp spikes up the centre line, tall at the crown, blown back by the speed
-  g.fillStyle='#d6d8e6'; g.strokeStyle=INK; g.lineWidth=3.5; const mw=(o.mohSwing||0)*S;
+  g.fillStyle='#f6f7fc'; g.strokeStyle=INK; g.lineWidth=3.5; const mw=(o.mohSwing||0)*S;
   for(let i=0;i<8;i++){ const f=i/7, yy=S*0.16-f*S*0.40, hgt=S*(0.09+f*0.13)*(1+(o.speed||0)*0.1), bx=mw*f*0.4; g.beginPath(); g.moveTo(bx-S*0.075,yy); g.lineTo(bx+mw*f*0.5+(i%2?S*0.035:-S*0.035),yy-hgt); g.lineTo(bx+S*0.075,yy); g.closePath(); g.fill(); g.stroke(); }
-  g.strokeStyle='#d6d8e6'; g.lineWidth=2.5; g.beginPath(); g.moveTo(0,S*0.16); g.lineTo(0,-S*0.22); g.stroke();
+  g.strokeStyle='#f6f7fc'; g.lineWidth=2.5; g.beginPath(); g.moveTo(0,S*0.16); g.lineTo(0,-S*0.22); g.stroke();
   g.restore();
   o._m=g.getTransform(); o._hx=hx; o._hy=hy; o._hB=hB;
   // electricity crackling over the mohawk and lead hand (drawn in the 'over' pass)
@@ -3222,8 +3222,8 @@ function rider(o){
 
 
 return {draw(c,o,part){ g=c; o.part=part; rider(o); }}; })();
-function rgZogParams(R,S){ const sp=Math.min(1,R.speedPct), Sg=S*168, ld=R.lean>=0?1:-1, fire=R.flash>0||R.fcool>2;
-  return {x:0,y:0,S:Sg,FS:0.3,phi:0.03+R.lean*0.05,noCape:true,lean:Math.min(0.5,Math.abs(R.lean)*0.4),leanDir:ld,crouch:Math.min(1,0.22+R.duckA*0.7),tw:R.lean*0.4,edge:Math.min(0.6,Math.abs(R.lean)*0.5),edgeSide:-ld,spray:0,sprayDir:ld,
+function rgZogParams(R,S){ const sp=Math.min(1,R.speedPct), Sg=S*112, ld=R.lean>=0?1:-1, fire=R.flash>0||R.fcool>2;
+  return {x:0,y:0,S:Sg,FS:0.3,phi:-0.3+R.lean*0.1,noCape:true,lean:Math.min(0.5,Math.abs(R.lean)*0.4),leanDir:ld,crouch:Math.min(1,0.22+R.duckA*0.7),tw:R.lean*0.4,edge:Math.min(0.6,Math.abs(R.lean)*0.5),edgeSide:-ld,spray:0,sprayDir:ld,
     armL:[-0.62,-0.2-R.lean*0.1],armR:fire?[0.34,-0.98]:[0.62,-0.2+R.lean*0.1],flap:0.5+sp*0.5,wind:-R.lean*0.3,look:0,headTilt:0,earOut:0.1,mohSwing:0.12*sp,speed:sp,t:R.t,sparks:2,sparkSeed:Math.floor(R.t/3)%7,air:R.grounded?0:R.h*S/Sg}; }
 function rgZogFire(R,cx,fy,zp){ const Sg=zp.S, t=R.t, c=zp.crouch, shy=fy-R.h*(Sg/168)*0-Sg*((1.76-0.48*c)+zp.air)+Sg*0.06;
   ctx.save(); ctx.globalCompositeOperation='lighter';
@@ -3244,19 +3244,18 @@ function rgHeroGrit(R,cx,fy,S){
     o.setTransform(1,0,0,1,0,0); o.globalCompositeOperation='source-over'; o.globalAlpha=1; o.clearRect(0,0,pw,ph);
     o.setTransform(RES,0,0,RES,-bx*RES,-by*RES); ctx=o; let zp=null; if(heroKey==='zog'){ zp=rgZogParams(R,S); zp.x=cx; zp.y=fy; if(R.inv>0&&Math.floor(R.t/4)%2===0) o.globalAlpha=0.45; ZGR.draw(o,zp,'body'); o.globalAlpha=1; } else rgHero(R,cx,fy,S); ctx=main;
     o.setTransform(1,0,0,1,0,0); o.globalCompositeOperation='source-atop';
-    let g=o.createLinearGradient(0,0,0,ph); g.addColorStop(0,'rgba(10,4,16,.12)'); g.addColorStop(0.6,'rgba(10,4,16,.38)'); g.addColorStop(1,'rgba(6,2,10,.62)'); o.fillStyle=g; o.fillRect(0,0,pw,ph);
+    let g=o.createLinearGradient(0,0,0,ph); g.addColorStop(0,'rgba(10,4,16,0)'); g.addColorStop(0.45,'rgba(10,4,16,.08)'); g.addColorStop(0.7,'rgba(10,4,16,.3)'); g.addColorStop(1,'rgba(6,2,10,.6)'); o.fillStyle=g; o.fillRect(0,0,pw,ph);
     o.globalAlpha=0.10; o.fillStyle=o.createPattern(RGG.gc,'repeat'); o.fillRect(0,0,pw,ph); o.globalAlpha=1;
     g=o.createRadialGradient(pw/2,ph*0.92,10,pw/2,ph*0.92,pw*0.55); g.addColorStop(0,'rgba(255,110,30,.34)'); g.addColorStop(1,'rgba(255,60,10,0)'); o.fillStyle=g; o.fillRect(0,0,pw,ph);
     o.globalCompositeOperation='source-over';
     const d=3*RES; r.setTransform(1,0,0,1,0,0); r.globalCompositeOperation='source-over'; r.clearRect(0,0,pw,ph); r.drawImage(oc,0,0); r.globalCompositeOperation='destination-out'; r.drawImage(oc,-d,d*0.5); r.globalCompositeOperation='source-in'; r.fillStyle='#ffa347'; r.fillRect(0,0,pw,ph); r.globalCompositeOperation='source-over';
-    ctx.save(); ctx.setTransform(RES,0,0,RES,0,0); ctx.filter='saturate(.62) contrast(1.14) brightness(.9)'; ctx.drawImage(oc,0,0,pw,ph,bx,by,bw,bh); ctx.filter='none';
+    ctx.save(); ctx.setTransform(RES,0,0,RES,0,0); ctx.filter='saturate(.7) contrast(1.1) brightness(1.02)'; ctx.drawImage(oc,0,0,pw,ph,bx,by,bw,bh); ctx.filter='none';
     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.85; ctx.drawImage(rc,0,0,pw,ph,bx,by,bw,bh); ctx.restore();
-    if(zp) rgZogFire(R,cx,fy,zp);
-    if(zp&&zp._m){ zp._m=new DOMMatrix().translate(bx*RES,by*RES).multiply(zp._m); ctx.save(); ZGR.draw(ctx,zp,'over'); ctx.restore(); }
+        if(zp&&zp._m){ zp._m=new DOMMatrix().translate(bx*RES,by*RES).multiply(zp._m); ctx.save(); ZGR.draw(ctx,zp,'over'); ctx.restore(); }
   }catch(e){ ctx=cv.getContext('2d'); rgHero(R,cx,fy,S); }
 }
 function rgHeroAt(R,P,base,at){ const pz=R.z+RG_PZ, n=Math.floor(pz/RG_SEG)-base; if(!P[n]) return; const p=at(n,pz,R.px), S=0.839/RG_PZ*W/2; R.hx=p.sx; R.hy=p.sy;
-  ctx.fillStyle='rgba(12,22,60,'+(0.3*(1-Math.min(1,R.h/300)))+')'; ell(p.sx,p.sy,92*S*1.05,14*S*1.3); ctx.fill(); rgHeroGrit(R,p.sx,p.sy,S); }
+  ctx.fillStyle='rgba(12,22,60,'+(0.3*(1-Math.min(1,R.h/300)))+')'; ell(p.sx,p.sy,92*S*1.05*(heroKey==='zog'?0.66:1),14*S*1.3*(heroKey==='zog'?0.66:1)); ctx.fill(); rgHeroGrit(R,p.sx,p.sy,S); }
 function rgDraw(){ const R=RG; if(!R) return; if(bloomC3&&bloomOp!==0){ bloomC3.style.opacity=0; bloomOp=0; } bloomUsed=false; helpEl.style.display='none';
   ctx.setTransform(RES,0,0,RES,0,0); ctx.clearRect(0,0,W,H); const sp=Math.min(1,R.speedPct), sh=R.shk*0.9+sp*sp*1.8;
   ctx.save(); ctx.translate(W/2,H*0.62); ctx.rotate(R.roll); const zs=1.055+sp*0.025; ctx.scale(zs,zs); ctx.translate(-W/2+(Math.random()-0.5)*sh,-H*0.62+(Math.random()-0.5)*sh);
