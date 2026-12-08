@@ -3469,7 +3469,6 @@ requestAnimationFrame(loop);
   function wanted(){
     const none={music:null,ambient:null};
     if(!AC||!musicOn||state!=='play'||!LEVELS[level]) return none;
-    if(typeof XM!=='undefined'&&XM) return none;
     if(CFG.skipModes.indexOf(gameMode)>=0) return none;
     const b=biomeKey();
     return {music:CFG.music[b]||null, ambient:CFG.ambient[b]||null};
