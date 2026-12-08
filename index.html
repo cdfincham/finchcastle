@@ -2837,7 +2837,7 @@ function rgUpdate(){
   R.z=Math.min((R.N-4)*RG_SEG,R.z+R.speed*RG_SEG*dt); const pz=R.z+RG_PZ, ppz=R.pz; R.pz=pz;
   // steering, with the hill pushing you wide on the bends
   const segP=rgSegAt(R,pz), steer=go?((right?1:0)-(left?1:0)):0, maxV=1.45+1.25*Math.min(1,R.speedPct);
-  R.vx+=(steer*maxV-R.vx)*Math.min(1,dt*9); R.px+=R.vx*dt-segP.curve*0.21*R.speedPct*R.speedPct*dt; R.px=Math.max(-1.5,Math.min(1.5,R.px));
+  R.vx+=(steer*maxV-R.vx)*Math.min(1,dt*9); R.px+=R.vx*dt-segP.curve*0.21*R.speedPct*R.speedPct*dt; R.px=Math.max(-1.08,Math.min(1.08,R.px));
   R.leanT=steer*0.82+R.vx*0.07+segP.curve*0.1*R.speedPct; R.lean+=(R.leanT-R.lean)*0.13; R.camX+=(R.px-R.camX)*0.12; R.roll+=((-segP.curve*0.011*R.speedPct-R.vx*0.0035)-R.roll)*0.1; R.bgx+=segP.curve*R.speed*0.05;
   // jump and duck
   if(R.grounded&&R.jbuf>0&&go){ R.vh=1040; R.grounded=false; R.jbuf=0; SFX.jump(); rgBurst(R,R.hx,R.hy,8,['#ffffff','#cfe6ff'],4); }
@@ -2948,7 +2948,7 @@ function rgDrawHz(h,sx,sy,k,t){ const y=sy-(h.h==='high'?250:42)*k, r=Math.max(4
 /* ---- the hero, seen from behind. Every character leans into turns and sways on the sled. ---- */
 function rgHero(R,cx,fy,S){
   const C=CH(), hair=C.hair||['#a8741a','#ffe59a'], acc=C.acc||'227,179,65', accC='rgb('+acc+')', accD='rgb('+acc.split(',').map(v=>Math.round(+v*0.5)).join(',')+')';
-  const lean=R.lean, du=R.duckA, t=R.t, sp=Math.min(1,R.speedPct), air=R.grounded?0:1, kk=S*(C.scale||1)*(C.baby?1.1:1);
+  const lean=R.lean*1.25, du=R.duckA, t=R.t, sp=Math.min(1,R.speedPct), air=R.grounded?0:1, kk=S*0.86*(C.scale||1)*(C.baby?1.1:1);
   ctx.save(); ctx.translate(cx,fy-R.h*S); ctx.scale(kk,kk); if(R.inv>0&&Math.floor(t/4)%2===0) ctx.globalAlpha=0.45;
   const squash=1-R.land*0.07; ctx.scale(1,squash);
   // sled or hover board
@@ -2961,11 +2961,11 @@ function rgHero(R,cx,fy,S){
   ctx.save(); ctx.rotate(lean*0.1); const sg=ctx.createLinearGradient(0,-40,0,-4); sg.addColorStop(0,'#e03a48'); sg.addColorStop(1,'#8e1c28'); ctx.fillStyle=sg; ctx.strokeStyle='#2a0b10'; ctx.lineWidth=5; rr(-112,-40,224,34,14); ctx.fill(); ctx.stroke(); ctx.fillStyle='#fff'; rr(-104,-40,208,9,4); ctx.fill();
   ctx.fillStyle='#1a1418'; rr(-96,-8,26,12,5); ctx.fill(); rr(70,-8,26,12,5); ctx.fill(); ctx.restore();
   }
-  const hipY=-(176-du*68+air*(-10)+Math.sin(t*0.9)*2*sp);
+  const hipY=-(136-du*58-Math.abs(lean)*16+air*(-14)+Math.sin(t*0.9)*2*sp);
   // legs
-  ctx.lineCap='round'; ctx.strokeStyle='#2b3150'; ctx.lineWidth=40; for(const sd of [-1,1]){ ctx.beginPath(); ctx.moveTo(sd*26,hipY); ctx.quadraticCurveTo(sd*(62+du*34-lean*sd*10),(hipY-34)/2-16,sd*44,-44); ctx.stroke(); ctx.fillStyle='#1b1b24'; rr(sd*44-24,-50,48,30,10); ctx.fill(); }
+  ctx.lineCap='round'; ctx.strokeStyle='#2b3150'; ctx.lineWidth=40; for(const sd of [-1,1]){ ctx.beginPath(); ctx.moveTo(sd*26,hipY); ctx.quadraticCurveTo(sd*(96+du*30+Math.abs(lean)*sd*sd*8-lean*sd*14),(hipY-34)/2-6,sd*60,-44); ctx.stroke(); ctx.fillStyle='#1b1b24'; rr(sd*60-26,-50,52,30,10); ctx.fill(); }
   // body
-  ctx.save(); ctx.translate(0,hipY); ctx.rotate(lean*0.34);
+  ctx.save(); ctx.translate(0,hipY); ctx.rotate(lean*0.4); ctx.scale(1,0.94);
   const cl=C.cloak, torsoH=96-du*14;
   const tg=ctx.createLinearGradient(-50,0,50,0); tg.addColorStop(0,accD); tg.addColorStop(0.5,accC); tg.addColorStop(1,accD);
   const bare=C.outfit==='bare'; ctx.fillStyle=bare?'#c98f63':tg; ctx.strokeStyle='#1a1010'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(-36,4); ctx.lineTo(-56,-torsoH); ctx.quadraticCurveTo(0,-torsoH-14,56,-torsoH); ctx.lineTo(36,4); ctx.closePath(); ctx.fill(); ctx.stroke();
