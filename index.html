@@ -114,7 +114,7 @@
       </div>
     </div>
   </div>
-  <div id="help">Arrows or WASD move. Up aims up. Down crouches. Space jumps. X or J melee. Z or K special. F story power. Enter talks. P pauses.</div>
+  <div id="help">Arrows or WASD move. Up aims up. Down crouches. Space jumps. Hold V to speed up on the downhill runs. X or J melee. Z or K special. F story power. Enter talks. P pauses.</div>
   <button id="mute">Sound: on</button>
 </div>
 
@@ -1700,7 +1700,7 @@ function drawGates(){ for(const g of gates){ if(g.a>=1) continue; const al=1-g.a
 function modeTick(p,L,B){
   if(mathCoolT>0) mathCoolT--;
   if(p.zw>0) p.zw--; if(justPressed.KeyG) toggleZozo(); zozoUpdate(p); if(zozoOn(heroKey)&&t%840===420) comicText(p.x+p.w/2,p.y-24,'hehe!','#ffe08a');
-  if(p.bpc>0) p.bpc--; if(justPressed.KeyV&&gHas('bp')&&!(p.bpc>0)&&!mathCard){ p.bpc=170; burstPush(p); }
+  if(p.bpc>0) p.bpc--; if(justPressed.KeyV&&gHas('bp')&&!(p.bpc>0)&&!mathCard&&!(window.xmSlideOn&&xmSlideOn())){ p.bpc=170; burstPush(p); }
   for(const e of enemies){ if(e.push>0){ e.x+=e.pdir*5; e.push--; } } for(const r of fxRings){ r.r+=15; r.life--; } fxRings=fxRings.filter(r=>r.life>0);
   for(const g of gates){ if(g.open){ g.a=Math.min(1,g.a+0.04); continue; } if(g.cool>0) g.cool--; if(g.req&&g.req()){ g.open=true; SFX.ring(); continue; } if(p.x+p.w>g.x&&p.x<g.x+18){ p.x=g.x-p.w; p.vx=0; if(g.req){ if(g.cool<=0){ g.cool=120; showMessage(g.msg); } } else if(!mathCard&&g.cool<=0){ g.cool=30; openMath(g,'gate'); } } }
   if(gameMode==='math'&&boss&&boss.alive) mathBossTick(boss);
@@ -2442,8 +2442,8 @@ function slideSetup(L){ platforms=platforms.filter(q=>q.ground); embers=[]; enem
 function xmSlideMove(xb){ const p=player, S=SLD; if(!S) return; const L=LEVELS[level];
   if(levelDone){ S.speed*=0.94; } else { const prog=Math.max(0,Math.min(1,(p.x-300)/(L.len-1300))); S.speed=(6.4+prog*3.4)*(S.slowT>0?0.55:1); if(S.slowT>0) S.slowT--; }
   /* hold Up to build speed, release Up to jump */
-  { const up=!!(keys.ArrowUp||keys.KeyW), gr=p.y+p.h>=groundY-2, rel=!!S.upPrev&&!up; S.upPrev=up; const cr=S.charge||0; if(gr) p.upJump=false;
-    if(up&&!levelDone&&gr) S.charge=Math.min(1,cr+1/42); else S.charge=Math.max(0,cr-0.06);
+  { const up=!!keys.KeyV, gr=p.y+p.h>=groundY-2, rel=false; S.upPrev=up; const cr=S.charge||0; if(gr) p.upJump=false;
+    if(up&&!levelDone&&gr) S.charge=Math.min(1,cr+1/15); else S.charge=Math.max(0,cr-0.06);
     if(rel&&!levelDone&&gr&&!p.crouch){ p.vy=(CH().jump||-16.5)*jumpMul()*(1+0.12*cr); p.onGround=false; p.coyote=0; p.upJump=true; SFX.jump(); puff(p.x+p.w/2,groundY,'#ffffff',8); }
     S.speed*=1+0.30*S.charge; }
   p.x=xb+S.speed+Math.max(-7.2,Math.min(7.2,p.vx))*0.28; }
@@ -2846,7 +2846,7 @@ function ridgeSetup(){
     jbuf:0,fcool:0,flash:0,inv:0,slow:0,hurtT:0,bullets:[],hz:[],parts:[],flurry:fl,pops:[],cp:-1,cpZ:0,fin:0,finT:0,done:false,wipe:0,msg:'',msgT:0,bgx:0,hx:W/2,hy:430,shk:0,land:0,kills:0,gifts:0,
     zEnd:(tr.N-70)*RG_SEG,cps:[1400,2800,4200]};
   rgMS=0; rgMN=0; levelDone=false; levelHit=false; hearts=Math.max(hearts,startHearts());
-  RG.msg=window.TOUCH?'Stick steers. Jump button hops. Pull the stick down to duck.':'Left and Right steer. Hold Up to speed up, release Up to jump. Down ducks. Z or X shoots.'; RG.msgT=RG_CD+120;
+  RG.msg=window.TOUCH?'Stick steers. Jump button hops. Pull the stick down to duck.':'Left and Right steer. Up or Space jumps. Hold V to speed up. Down ducks. Z or X shoots.'; RG.msgT=RG_CD+120;
 }
 { const _bl8=buildLevel; buildLevel=function(n){ RG=null; _bl8(n); if(LEVELS[n]&&LEVELS[n].mech==='ridge') ridgeSetup(); }; }
 function rgSegAt(R,z){ const i=Math.max(0,Math.min(R.N-1,Math.floor(z/RG_SEG))); return R.segs[i]; }
@@ -2873,10 +2873,10 @@ function rgUpdate(){
   const left=K.ArrowLeft||K.KeyA, right=K.ArrowRight||K.KeyD, down=K.ArrowDown||K.KeyS, fire=K.KeyZ||K.KeyX||K.KeyJ||K.KeyK;
   const wiped=R.wipe>0, go=R.t>=RG_CD&&!wiped&&!R.fin;
   /* hold Up to build speed, release Up to jump; the longer the hold, the faster and the higher the hop */
-  const upHeld=!!(K.ArrowUp||K.KeyW), upRel=!!R.upPrev&&!upHeld; R.upPrev=upHeld;
+  const upHeld=!!K.KeyV, upRel=false; R.upPrev=upHeld;
   if(upRel&&R.grounded&&go) R.jc=R.charge||0;
-  if(upHeld&&go&&R.grounded) R.charge=Math.min(1,(R.charge||0)+dt/0.7); else R.charge=Math.max(0,(R.charge||0)-dt*2.5);
-  if(upRel||justPressed.Space) R.jbuf=8; else if(R.jbuf>0) R.jbuf--;
+  if(upHeld&&go&&R.grounded) R.charge=Math.min(1,(R.charge||0)+dt/0.25); else R.charge=Math.max(0,(R.charge||0)-dt*2.5);
+  if(justPressed.ArrowUp||justPressed.KeyW||justPressed.Space) R.jbuf=8; else if(R.jbuf>0) R.jbuf--;
   // speed: it climbs all the way down the hill
   const prog=Math.min(1,R.z/R.zEnd); let tgt=go?rgSpeedAt(prog):0; if(R.slow>0){ tgt*=0.5; R.slow--; } if(Math.abs(R.px)>1.04&&go) tgt*=0.72; if(upHeld&&go&&R.grounded) tgt*=1+0.30*R.charge;
   const acc=R.speed<tgt?(R.t<RG_CD+240?9:(R.charge>0.05?28:15)):(wiped?60:(R.fin?26:48)); R.speed+=Math.sign(tgt-R.speed)*Math.min(Math.abs(tgt-R.speed),acc*dt); R.speedPct=Math.min(1.1,R.speed/44);
