@@ -114,7 +114,7 @@
       </div>
     </div>
   </div>
-  <div id="help">Arrows or WASD move. Up aims up. Down crouches. Space jumps. Hold V to speed up on the downhill runs. X or J melee. Z or K special. F story power. Enter talks. P pauses.</div>
+  <div id="help">Arrows or WASD move. Up or Space jumps. Down crouches. Hold V to speed up on the downhill runs. X or J melee. Z or K special. F story power. Enter talks. P pauses.</div>
   <button id="mute">Sound: on</button>
 </div>
 
@@ -2442,7 +2442,7 @@ function slideSetup(L){ platforms=platforms.filter(q=>q.ground); embers=[]; enem
 function xmSlideMove(xb){ const p=player, S=SLD; if(!S) return; const L=LEVELS[level];
   if(levelDone){ S.speed*=0.94; } else { const prog=Math.max(0,Math.min(1,(p.x-300)/(L.len-1300))); S.speed=(6.4+prog*3.4)*(S.slowT>0?0.55:1); if(S.slowT>0) S.slowT--; }
   /* hold Up to build speed, release Up to jump */
-  { const up=!!keys.KeyV, gr=p.y+p.h>=groundY-2, rel=false; S.upPrev=up; const cr=S.charge||0; if(gr) p.upJump=false;
+  { const up=!!keys.KeyV, gr=p.y+p.h>=groundY-2, rel=!!(justPressed.ArrowUp||justPressed.KeyW); S.upPrev=up; const cr=S.charge||0; if(gr) p.upJump=false;
     if(up&&!levelDone&&gr) S.charge=Math.min(1,cr+1/15); else S.charge=Math.max(0,cr-0.06);
     if(rel&&!levelDone&&gr&&!p.crouch){ p.vy=(CH().jump||-16.5)*jumpMul()*(1+0.12*cr); p.onGround=false; p.coyote=0; p.upJump=true; SFX.jump(); puff(p.x+p.w/2,groundY,'#ffffff',8); }
     S.speed*=1+0.30*S.charge; }
