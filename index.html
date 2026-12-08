@@ -3182,6 +3182,8 @@ function rider(o){
   const armA=o.armL, armB=o.armR;   // [x,y] hand offsets in units of S relative to the hips frame
   const hA=[armA[0]*S,armA[1]*S], hB=[armB[0]*S,armB[1]*S];
   limb([shL,[(shL[0]+hA[0])/2-S*0.06,(shL[1]+hA[1])/2+S*0.10],hA],S*0.17,'#3a3a4c'); glove(hA);
+  const wv=Math.sin(t*0.5)*S*0.04;
+  if(!o.noCape){
   // cape: hangs from the shoulders, hem ragged and blown by the wind
   const wv=Math.sin(t*0.5)*S*0.04, flap=(o.flap||0.5), wd=(o.wind||0)*S;
   const hemY=S*(0.02+flap*0.12), fl=S*(0.05+flap*0.18);
@@ -3193,6 +3195,7 @@ function rider(o){
   const cg=g.createLinearGradient(0,-torsoH,0,hemY); cg.addColorStop(0,'#5a1426'); cg.addColorStop(1,'#2a0a14'); g.fillStyle=cg; g.strokeStyle=INK; g.lineWidth=6; g.fill(); g.stroke();
   g.strokeStyle='rgba(255,120,60,.5)'; g.lineWidth=3; for(let i=-2;i<=2;i++){ g.beginPath(); g.moveTo(i*S*0.10+tw,-torsoH+S*0.14); g.quadraticCurveTo(i*S*0.17+wd*0.3,-torsoH*0.2,i*S*0.24+wd*0.7,hemY); g.stroke(); }
   g.strokeStyle='rgba(255,140,60,.85)'; g.lineWidth=5; g.beginPath(); g.moveTo(-sw+tw-S*0.02,-torsoH+S*0.04); g.quadraticCurveTo(tw,-torsoH-S*0.07,sw+tw+S*0.02,-torsoH+S*0.04); g.stroke();
+  }
   // lead arm (over the cape)
   limb([shR,[(shR[0]+hB[0])/2+S*0.06,(shR[1]+hB[1])/2+S*0.08],hB],S*0.17,'#3a3a4c'); glove(hB);
   // head, looking over the shoulder toward the turn
@@ -3219,8 +3222,8 @@ function rider(o){
 
 
 return {draw(c,o,part){ g=c; o.part=part; rider(o); }}; })();
-function rgZogParams(R,S){ const sp=Math.min(1,R.speedPct), Sg=S*140, ld=R.lean>=0?1:-1, fire=R.flash>0||R.fcool>2;
-  return {x:0,y:0,S:Sg,FS:0.3,phi:0.4+R.lean*0.3,lean:Math.min(0.5,Math.abs(R.lean)*0.4),leanDir:ld,crouch:Math.min(1,0.55+R.duckA*0.45),tw:R.lean*0.4,edge:Math.min(0.6,Math.abs(R.lean)*0.5),edgeSide:-ld,spray:0,sprayDir:ld,
+function rgZogParams(R,S){ const sp=Math.min(1,R.speedPct), Sg=S*168, ld=R.lean>=0?1:-1, fire=R.flash>0||R.fcool>2;
+  return {x:0,y:0,S:Sg,FS:0.3,phi:0.03+R.lean*0.05,noCape:true,lean:Math.min(0.5,Math.abs(R.lean)*0.4),leanDir:ld,crouch:Math.min(1,0.22+R.duckA*0.7),tw:R.lean*0.4,edge:Math.min(0.6,Math.abs(R.lean)*0.5),edgeSide:-ld,spray:0,sprayDir:ld,
     armL:[-0.62,-0.2-R.lean*0.1],armR:fire?[0.34,-0.98]:[0.62,-0.2+R.lean*0.1],flap:0.5+sp*0.5,wind:-R.lean*0.3,look:0,headTilt:0,earOut:0.1,mohSwing:0.12*sp,speed:sp,t:R.t,sparks:2,sparkSeed:Math.floor(R.t/3)%7,air:R.grounded?0:R.h*S/Sg}; }
 /* gritty pass for the hero: darken, grain, lava wash and an orange rim from the eclipse */
 const RGG={oc:null,rc:null,gc:null};
